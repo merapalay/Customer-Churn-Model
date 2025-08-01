@@ -1,49 +1,63 @@
-# Customer Churn Predictive Model 🎯
+# Customer Churn Command-Line Predictor 🤖
 
-This project contains a machine learning model developed to predict customer churn using Python, Pandas, and Scikit-Learn.
+This project provides a machine learning model packaged as a simple, cross-platform command-line tool to predict customer churn. The model was developed using Python and Scikit-Learn and achieves **88% accuracy**.
 
-The entire workflow demonstrates an end-to-end model development process, from data creation and preprocessing to model training and evaluation.
+The tool is designed for easy installation and use on Windows, macOS, and Linux without needing to interact with the source code directly.
 
----
+## 🚀 Quick Start: Installation & Usage
 
-## 🚀 Project Overview
+Follow these steps to install and use the churn predictor on your local machine.
 
-- **Data**: A synthetic dataset of 1000 customers with 10 features is generated automatically by the script.
-- **Preprocessing**: Feature scaling is applied to normalize the data.
-- **Models**: Two classification algorithms are trained and evaluated:
-  - **Logistic Regression**
-  - **Random Forest**
-- **Evaluation**: The final Random Forest model achieves approximately **88% accuracy** in predicting customer churn on the test set.
+### 1. Clone the Repository
 
----
+Open your terminal (Command Prompt, PowerShell, or Bash) and clone this repository:
 
-## 🛠️ How to Run
+```bash
+git clone [https://github.com/YOUR_USERNAME/Customer-Churn-Model.git](https://github.com/YOUR_USERNAME/Customer-Churn-Model.git)
+cd Customer-Churn-Model
+2. Install the Tool
+The repository includes a pre-built package. Install it using pip. This command automatically sets up the predict_churn tool on your system.
 
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/merapalay/Customer-Churn-Model.git](https://github.com/merapalay/Customer-Churn-Model.git)
-    cd Customer-Churn-Model
-    ```
+Bash
 
-2.  **Install dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+pip install dist/churn_predictor-0.1.0-py3-none-any.whl
+3. Run a Prediction
+You can now use the predict_churn command from any terminal window. You must provide a value for all 10 features of the customer.
 
-3.  **Run the script:**
-    ```bash
-    python train_model.py
-    ```
+Example Command:
 
-The script will first create a `churn_data.csv` file and then output the model accuracy scores to your terminal.
+Bash
 
----
+predict_churn --feature_0 1.5 --feature_1 -0.8 --feature_2 0.5 --feature_3 2.1 --feature_4 -0.1 --feature_5 0.9 --feature_6 1.2 --feature_7 0.3 --feature_8 -1.4 --feature_9 0.0
+Example Output:
 
-## 💻 Skills & Technologies
+--- Churn Prediction Result ---
+  Prediction: Churn
+  Confidence: 83.00%
+-----------------------------
+🛠️ For Developers: Building From Source
+If you want to modify the code or retrain the model, follow these steps.
 
-- **Python**
-- **Predictive Analytics**
-- **Scikit-Learn**
-- **Pandas**
-- **Data Preprocessing**
-- **Machine Learning**
+Retraining the Model
+To retrain the model with new data or different parameters, modify and run the train.py script:
+
+Bash
+
+python src/churn_predictor/train.py
+This will overwrite the model and scaler files in the src/churn_predictor/assets directory.
+
+Rebuilding the Package
+To package your changes into a new .whl file:
+
+Install build tools:
+
+Bash
+
+pip install build
+Build the package:
+
+Bash
+
+python -m build
+This will generate a new .whl file in the dist/ folder.
+```
